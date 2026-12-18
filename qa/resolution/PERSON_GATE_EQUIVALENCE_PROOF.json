@@ -1,0 +1,15 @@
+{
+  "battery": "data/owner_entity.parquet rep_name, DISTINCT, local, free",
+  "date": "2026-09-03",
+  "disagreeing_examples": [],
+  "disagreements": 0,
+  "does_not_prove": "6-term vs 8-term agreement. Those SHOULD differ on the ~9K residual by design; that intended widening is measured separately as person_gate_newly_excluded_candidates.",
+  "flagged_person": 1693926,
+  "flagged_share": 0.4485,
+  "helper_hash": "c22c5e14ca0a",
+  "names_compared": 3777021,
+  "pre_refactor_hash_of_record": "16e9741d906a",
+  "proves": "graph_person_surface() is behaviourally identical to an INDEPENDENT composition of the same 8-term spec over every distinct owner name in the local corpus. Not a text diff of pre/post source: the pre-refactor working-tree text was overwritten and is not recoverable from git (HEAD predates classifier v2). This is implementation-independent equivalence, which is the stronger claim for 'did single-sourcing change behaviour', but it does NOT by itself prove the six underlying term macros are unchanged; that is covered by the 18 pinned behavioural cases in test_person_gate_executable.py plus the observation that the move added 335 chars to _MACROS consistent with a pure relocation of is_person_vehicle.",
+  "test": "graph_person single-sourcing equivalence proof",
+  "wall_seconds": 5160.7
+}

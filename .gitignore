@@ -1,0 +1,17 @@
+.venv/
+# data/ holds three small, reviewed manifests (coverage_map, refresh_registry,
+# suppressions). Bulk data artifacts are ignored individually instead.
+data/*.parquet
+data/*.duckdb
+data/lake/
+data/candidates/
+__pycache__/
+*.pyc
+ingest/candidates/
+ingest/modal_dump_secrets.py
+qa/runs/_spill/
+
+# local secrets, never commit
+.env
+.env.local
+.DS_Store

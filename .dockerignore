@@ -1,0 +1,14 @@
+# Build context is the public-query dir (~28G of local lake). The batch image needs only 4 small
+# files + the batch/ worker, so whitelist those and exclude everything else (keeps the context tiny).
+*
+!batch
+!server
+!data
+!ingest
+server/*
+data/*
+ingest/*
+!server/store.py
+!data/suppressions.json
+!ingest/mask_at_write_parallel.py
+!ingest/remask_lake.py

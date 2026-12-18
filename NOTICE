@@ -1,0 +1,15 @@
+public-query
+Copyright 2026 the public-query contributors
+
+This product includes software developed for serving normalized public and
+government records with a fail-closed person-safety gate.
+
+Bundled reference data:
+  server/census_given_names_v1.json
+  server/census_surnames_common_v1.json
+    Derived from US Census 1990 name frequency files, which are US Government
+    works in the public domain.
+
+legal/license_register.csv records, per source, the redistribution license as
+stated by that source's publisher. Those terms attach to the DATA, not to this
+software, and are not superseded by the Apache License above.

@@ -1,0 +1,14 @@
+{
+  "name": "publicquery-batch",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'no build step — the container image + worker are built by wrangler deploy'",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0",
+    "@cloudflare/workers-types": "^4.20250801.0",
+    "typescript": "^5.6.0"
+  }
+}

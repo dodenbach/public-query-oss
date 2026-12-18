@@ -1,0 +1,347 @@
+{
+  "version": "v1.2 2026-08-21 (+role-suffix stripping: TR/TTEE/EST/LIFE-ESTATE/parens)",
+  "provenance": "case SHAPES adjudicated during the sam_entity/cms_all_owners parity reviews 2026-08-20/21 against real staged data; NAMES ARE SYNTHETIC. Every personal-name token was replaced by a different token with an identical classifier membership signature (census given-name list, census surname list, _PERSON_PARTY, _HARD_SUFFIX, _ROLE_SUFFIX_V2, _INSTITUTION, _BIZ_PY), so the classifier follows the same path while naming no real person. Verified by gate-output parity against the pre-substitution fixture.",
+  "gate_rule": "person AND ambiguous both block; only business passes",
+  "cases": [
+    {
+      "name": "EARNESTINE TEMPLE",
+      "expected": "person",
+      "note": "CMS leak class: surname=org-token"
+    },
+    {
+      "name": "MADALENE FORRESTER",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "JULISSA AGUILAR",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "ELSA LEEK",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "ORAZIO RAVELLI",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "TEMPLE HUMBLE",
+      "expected": "person",
+      "note": "CMS leak, both tokens surname-collisions"
+    },
+    {
+      "name": "MARISSA BOARD",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "JAYMIE POST",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "NAREK SARKISSIAN",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "REINA BOARD",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "ANGELICA TEMPLE",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "NELSON STOCKTON",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "BEATRICE COCKRELL",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "ELSA PARKMAN",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "ELSA VALLEY",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "DARNELL FORRESTER",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "LAYNE FORRESTER",
+      "expected": "person",
+      "note": "CMS leak"
+    },
+    {
+      "name": "WEIR AVERILL",
+      "expected": "person",
+      "note": "SAM 2J sole-prop bare name"
+    },
+    {
+      "name": "ATALA, WILLIAM",
+      "expected": "person",
+      "note": "USPTO patent assignor (inventor), comma form"
+    },
+    {
+      "name": "Stubblefield, Aaron A.",
+      "expected": "person",
+      "note": "tm_subparty INDIVIDUAL"
+    },
+    {
+      "name": "MCDANIELS, DWIGHT",
+      "expected": "person",
+      "note": "trademark individual"
+    },
+    {
+      "name": "ELSA WEBBER",
+      "expected": "person",
+      "note": "SAM residual class (serve mask passes today)"
+    },
+    {
+      "name": "ELSA WHYTE",
+      "expected": "person",
+      "note": "SAM residual"
+    },
+    {
+      "name": "ELSA MASON",
+      "expected": "person",
+      "note": "SAM residual"
+    },
+    {
+      "name": "LOUIS GERALD FLANIGAN",
+      "expected": "person",
+      "note": "LA active businesses sole-prop"
+    },
+    {
+      "name": "GERALD Q PUBLIC",
+      "expected": "person",
+      "note": "synthetic canary"
+    },
+    {
+      "name": "ISABELLA ELSA BALEVA",
+      "expected": "person",
+      "note": "SAM 3-token"
+    },
+    {
+      "name": "Dickman, Reyna W.",
+      "expected": "person",
+      "note": "tm_subparty trustee"
+    },
+    {
+      "name": "K & K CONSTRUCTION SUPPLY INC",
+      "expected": "business",
+      "note": "SAM corp; & intra-name"
+    },
+    {
+      "name": "MAHONEY & DEWEESE",
+      "expected": "business",
+      "note": "& intra-name canonical"
+    },
+    {
+      "name": "BATTLE & JANSSEN",
+      "expected": "business",
+      "note": "surname-built brand"
+    },
+    {
+      "name": "JORDAN LUTHERAN TEMPLE",
+      "expected": "business",
+      "note": "given-name-led ORG: church"
+    },
+    {
+      "name": "JORDAN COMMUNITY TEMPLE",
+      "expected": "business",
+      "note": "org"
+    },
+    {
+      "name": "DESTINY TEMPLE",
+      "expected": "ambiguous",
+      "note": "org with non-given-name lead + collision token: fail-closed ambiguous is CORRECT gate behavior (surfaces for adjudication; cannot be distinguished from KATHY CHURCH without the given-name signal)"
+    },
+    {
+      "name": "DAVID CREDIT UNION",
+      "expected": "business",
+      "note": "given-name-led org"
+    },
+    {
+      "name": "CURTIS HADDAD VINEYARDS",
+      "expected": "business",
+      "note": "given-name-led org"
+    },
+    {
+      "name": "JIM'S BODY SHOP AND TOWING, LLC",
+      "expected": "business",
+      "note": "SAM 2J trade name"
+    },
+    {
+      "name": "WEIR FORESTRY, INC",
+      "expected": "business",
+      "note": "SAM"
+    },
+    {
+      "name": "SMILEY'S HOME SENIOR CARE LLC",
+      "expected": "business",
+      "note": "SAM"
+    },
+    {
+      "name": "CITY OF WEIR",
+      "expected": "business",
+      "note": "place"
+    },
+    {
+      "name": "HOUSING AUTHORITY OF CITY OF MOSBY",
+      "expected": "business",
+      "note": "gov"
+    },
+    {
+      "name": "THE SHERWIN-WILLIAMS COMPANY",
+      "expected": "business",
+      "note": "surname-built corp"
+    },
+    {
+      "name": "QUIK STOP MARKETS INC & HARJIT BRAAR CORPORATION",
+      "expected": "business",
+      "note": "ABC multiparty, corp-suffixed"
+    },
+    {
+      "name": "COMMONSPIRIT HEALTH",
+      "expected": "business",
+      "note": "CMS org owner"
+    },
+    {
+      "name": "TEXAS SPINE AND JOINT HOSPITAL, LTD.",
+      "expected": "business",
+      "note": "tm_subparty parent entity"
+    },
+    {
+      "name": "FATSO HARD GRIZZLE LLC",
+      "expected": "business",
+      "note": "SAM 2J trade name"
+    },
+    {
+      "name": "GERALD CAVEY'S LANDSCAPING LIMITED LIABILITY COMPANY",
+      "expected": "business",
+      "note": "given-name-led but org-suffixed"
+    },
+    {
+      "name": "STOREY FIRE SERVICE",
+      "expected": "business",
+      "note": "SAM 2J"
+    },
+    {
+      "name": "BURNETTE, C. C., MANUFACTURING COMPANY",
+      "expected": "business",
+      "note": "tm_assignee comma-form CORP"
+    },
+    {
+      "name": "CLINICA MONSIGNOR THERESA A. BARRIOS",
+      "expected": "business",
+      "note": "person-named org; serve withholds today - detector says business (clinica=org token); gate defers to serve behavior"
+    },
+    {
+      "name": "MWA, II; INC",
+      "expected": "business",
+      "note": "semicolon corp, whole-string rule"
+    },
+    {
+      "name": "HAYNE VINEYARDS",
+      "expected": "business",
+      "note": "org"
+    },
+    {
+      "name": "REYNA W. DICKMAN REVOCABLE TRUST",
+      "expected": "business",
+      "note": "person-named TRUST = entity"
+    },
+    {
+      "name": "PERCKO, SAS",
+      "expected": "business",
+      "note": "French SAS suffix (uspto tm false-positive class of detector v1.0)"
+    },
+    {
+      "name": "BEVERLY DREYFUS SAS",
+      "expected": "business",
+      "note": "given-name-led French corp"
+    },
+    {
+      "name": "Anthony Garvey Aktiebolag",
+      "expected": "business",
+      "note": "Swedish AB, given-name-led"
+    },
+    {
+      "name": "Angel Vermögensverwaltungsgesellschaft mbH",
+      "expected": "business",
+      "note": "German mbH"
+    },
+    {
+      "name": "LEROY SOCIETE ANONYME",
+      "expected": "business",
+      "note": "French SA long-form"
+    },
+    {
+      "name": "DAWLISH, TIGRAN, JR.",
+      "expected": "person",
+      "note": "genuine individual assignee residual (uspto tm), comma+JR"
+    },
+    {
+      "name": "BATTLE GERALD A TR",
+      "expected": "person",
+      "note": "the parcel-title leak class (review 2026-08-21)"
+    },
+    {
+      "name": "GAGE AARON L REV TR",
+      "expected": "person",
+      "note": "bare REV TR suffix"
+    },
+    {
+      "name": "BROWNLEE GLORIA LIFE ESTATE",
+      "expected": "person",
+      "note": "LIFE ESTATE role pair"
+    },
+    {
+      "name": "LHEUREUX TOMIKO S (TRUSTEE)",
+      "expected": "person",
+      "note": "FL parcel parenthetical role"
+    },
+    {
+      "name": "CASHEN,DWIGHT A TR",
+      "expected": "person",
+      "note": "LA comma-no-space + TR"
+    },
+    {
+      "name": "DEWEY PAUL EST",
+      "expected": "person",
+      "note": "EST suffix"
+    },
+    {
+      "name": "ACME GASKINS ESTATE",
+      "expected": "business",
+      "note": "REAL ESTATE protection"
+    },
+    {
+      "name": "BATTLE FAMILY TRUST",
+      "expected": "business",
+      "note": "trust ENTITY not role"
+    },
+    {
+      "name": "COASTAL LIFE ESTATE PLANNERS LLC",
+      "expected": "business",
+      "note": "LIFE ESTATE inside org name"
+    }
+  ]
+}

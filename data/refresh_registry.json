@@ -1,0 +1,974 @@
+{
+ "generated_at": "deploy-time",
+ "buckets": {
+  "daily": [
+   {
+    "key": "sam_exclusions",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "sam-bulk",
+     "fn": "sam_exclusions",
+     "kwargs": {}
+    },
+    "staged": "federal_sam_exclusions.parquet",
+    "normalize": {
+     "mapped": "sam_exclusions.parquet",
+     "source": "sam_exclusions",
+     "dtype": "exclusion",
+     "lic": "SAM.gov PUBLIC exclusions/debarment (US GSA, public domain) \u2014 entity-level, individuals excluded"
+    },
+    "merge": [
+     {
+      "file": "federal_sam_exclusions.parquet",
+      "dataset": "federal:sam_exclusions",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SAM public exclusions extract (daily snapshot; individuals dropped at source)"
+   },
+   {
+    "key": "courtlistener_litigation",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-govlegal",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_litigation"
+     }
+    },
+    "staged": "gov_courtlistener_litigation.parquet",
+    "hist": true,
+    "notes": "recent-window pull, NOS business whitelist; append-dedupe history (staged)"
+   },
+   {
+    "key": "courtlistener_bankruptcy",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-govlegal",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_bankruptcy"
+     }
+    },
+    "staged": "gov_courtlistener_bankruptcy.parquet",
+    "hist": true,
+    "notes": "Ch.11 business only; append-dedupe history (staged)"
+   },
+   {
+    "key": "federal_register",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-govlegal",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_regulation"
+     }
+    },
+    "staged": "gov_federal_register.parquet",
+    "hist": true,
+    "notes": "final rules; append-dedupe history (staged)"
+   },
+   {
+    "key": "congress_bills",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-govlegal",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_legislation"
+     }
+    },
+    "staged": "gov_congress_bills.parquet",
+    "hist": true,
+    "notes": "bills; sponsor persons never indexed (staged)"
+   },
+   {
+    "key": "grants_gov",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-spendlabor",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_grants_gov"
+     }
+    },
+    "staged": "gov_grants_gov.parquet",
+    "hist": true,
+    "notes": "posted opportunities; append-dedupe history (staged)"
+   },
+   {
+    "key": "clinicaltrials",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "pull": {
+     "app": "pq-healthtransport",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_clinicaltrials"
+     }
+    },
+    "staged": "gov_clinicaltrials.parquet",
+    "hist": true,
+    "notes": "INDUSTRY sponsors only; append-dedupe history (staged)"
+   },
+   {
+    "key": "uspto_tm_daily",
+    "bucket": "daily",
+    "cadence_days": 1,
+    "builtin": "tm_daily",
+    "staged": "gov_uspto_trademarks_delta.parquet",
+    "notes": "TRTDXFAP daily trademark XML delta -> accumulating staged delta file (annual TRCFECO2 reconciles)"
+   }
+  ],
+  "weekly": [
+   {
+    "key": "epa_echo",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed3",
+     "fn": "epa_echo",
+     "kwargs": {}
+    },
+    "staged": "gov_epa_echo.parquet",
+    "merge": [
+     {
+      "file": "gov_epa_echo.parquet",
+      "dataset": "gov:epa_echo",
+      "state": "*",
+      "mode": "replace"
+     }
+    ],
+    "notes": "ECHO exporter full snapshot (weekly refresh per EPA publishing)"
+   },
+   {
+    "key": "epa_cases",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed3",
+     "fn": "epa_cases",
+     "kwargs": {}
+    },
+    "staged": "gov_epa_cases.parquet",
+    "merge": [
+     {
+      "file": "gov_epa_cases.parquet",
+      "dataset": "gov:epa_cases",
+      "mode": "replace"
+     }
+    ],
+    "notes": "ICIS FE&C civil cases snapshot"
+   },
+   {
+    "key": "faa_aircraft",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "builtin": "faa",
+    "staged": "gov_faa_aircraft.parquet",
+    "notes": "FAA releasable-aircraft weekly bulk (business owners only; registry server flaky from datacenters \u2014 alerted on failure)"
+   },
+   {
+    "key": "state_warn",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-spendlabor",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_warn"
+     }
+    },
+    "staged": "gov_state_warn.parquet",
+    "hist": true,
+    "notes": "TX/OR WARN notices; append-dedupe history (staged)"
+   },
+   {
+    "key": "soc_cook_sales",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "cook_sales"
+     }
+    },
+    "staged": "soc_cook_sales.parquet",
+    "merge": [
+     {
+      "file": "soc_cook_sales.parquet",
+      "dataset": "recorder:cook_sales",
+      "state": "IL",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_ct_sales",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "ct_sales"
+     }
+    },
+    "staged": "soc_ct_sales.parquet",
+    "merge": [
+     {
+      "file": "soc_ct_sales.parquet",
+      "dataset": "recorder:ct_sales",
+      "state": "CT",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_nyc_sales",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "nyc_sales"
+     }
+    },
+    "staged": "soc_nyc_sales.parquet",
+    "merge": [
+     {
+      "file": "soc_nyc_sales.parquet",
+      "dataset": "recorder:nyc_sales",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_co_ucc",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "co_ucc"
+     }
+    },
+    "staged": "soc_co_ucc.parquet",
+    "merge": [
+     {
+      "file": "soc_co_ucc.parquet",
+      "dataset": "recorder:co_ucc",
+      "state": "CO",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_ct_ucc",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "ct_ucc"
+     }
+    },
+    "staged": "soc_ct_ucc.parquet",
+    "merge": [
+     {
+      "file": "soc_ct_ucc.parquet",
+      "dataset": "recorder:ct_ucc",
+      "state": "CT",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_nyc_liens",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "nyc_liens"
+     }
+    },
+    "staged": "soc_nyc_liens.parquet",
+    "merge": [
+     {
+      "file": "soc_nyc_liens.parquet",
+      "dataset": "recorder:nyc_liens",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_il_ptax",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "il_ptax"
+     }
+    },
+    "staged": "soc_il_ptax.parquet",
+    "merge": [
+     {
+      "file": "soc_il_ptax.parquet",
+      "dataset": "recorder:il_ptax",
+      "state": "IL",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_nyc_permits",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "nyc_permits"
+     }
+    },
+    "staged": "soc_nyc_permits.parquet",
+    "merge": [
+     {
+      "file": "soc_nyc_permits.parquet",
+      "dataset": "nyc_building_permits",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_chi_permits_full",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "chi_permits_full"
+     }
+    },
+    "staged": "soc_chi_permits_full.parquet",
+    "merge": [
+     {
+      "file": "soc_chi_permits_full.parquet",
+      "dataset": "chi_building_permits",
+      "state": "IL",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_sf_permits",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "sf_permits"
+     }
+    },
+    "staged": "soc_sf_permits.parquet",
+    "merge": [
+     {
+      "file": "soc_sf_permits.parquet",
+      "dataset": "sf_building_permits",
+      "state": "CA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_chi_license",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "chi_license"
+     }
+    },
+    "staged": "soc_chi_license.parquet",
+    "merge": [
+     {
+      "file": "soc_chi_license.parquet",
+      "dataset": "chi_business_licenses",
+      "state": "IL",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_nyc_biz",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "nyc_biz"
+     }
+    },
+    "staged": "soc_nyc_biz.parquet",
+    "merge": [
+     {
+      "file": "soc_nyc_biz.parquet",
+      "dataset": "nyc_business_licenses",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_de_biz",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "de_biz"
+     }
+    },
+    "staged": "soc_de_biz.parquet",
+    "merge": [
+     {
+      "file": "soc_de_biz.parquet",
+      "dataset": "de_business_licenses",
+      "state": "DE",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_pa_tax",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "pa_tax"
+     }
+    },
+    "staged": "soc_pa_tax.parquet",
+    "merge": [
+     {
+      "file": "soc_pa_tax.parquet",
+      "dataset": "pa_tax_licenses",
+      "state": "PA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "soc_sf_biz",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "sf_biz"
+     }
+    },
+    "staged": "soc_sf_biz.parquet",
+    "merge": [
+     {
+      "file": "soc_sf_biz.parquet",
+      "dataset": "sf_business_registrations",
+      "state": "CA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Socrata portal snapshot (full re-pull, atomic replace)"
+   },
+   {
+    "key": "ny_liquor_licenses",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "ny_liquor_licenses"
+     }
+    },
+    "staged": "lic_ny_liquor_licenses.parquet",
+    "merge": [
+     {
+      "file": "lic_ny_liquor_licenses.parquet",
+      "dataset": "ny_liquor_licenses",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "ct_liquor_permits",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "ct_liquor_permits"
+     }
+    },
+    "staged": "lic_ct_liquor_permits.parquet",
+    "merge": [
+     {
+      "file": "lic_ct_liquor_permits.parquet",
+      "dataset": "ct_liquor_permits",
+      "state": "CT",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "wa_cannabis_licenses",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "wa_cannabis_licenses"
+     }
+    },
+    "staged": "lic_wa_cannabis_licenses.parquet",
+    "merge": [
+     {
+      "file": "lic_wa_cannabis_licenses.parquet",
+      "dataset": "wa_cannabis_licenses",
+      "state": "WA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "wa_liquor_licenses",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "wa_liquor_licenses"
+     }
+    },
+    "staged": "lic_wa_liquor_licenses.parquet",
+    "merge": [
+     {
+      "file": "lic_wa_liquor_licenses.parquet",
+      "dataset": "wa_liquor_licenses",
+      "state": "WA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "tx_tabc_licenses",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "tx_tabc_licenses"
+     }
+    },
+    "staged": "lic_tx_tabc_licenses.parquet",
+    "merge": [
+     {
+      "file": "lic_tx_tabc_licenses.parquet",
+      "dataset": "tx_tabc_licenses",
+      "state": "TX",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "co_liquor_licenses",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "licenses",
+     "kwargs": {
+      "only": "co_liquor_licenses"
+     }
+    },
+    "staged": "lic_co_liquor_licenses.parquet",
+    "merge": [
+     {
+      "file": "lic_co_liquor_licenses.parquet",
+      "dataset": "co_liquor_licenses",
+      "state": "CO",
+      "mode": "replace"
+     }
+    ],
+    "notes": "state regulator license roster (official portal snapshot)"
+   },
+   {
+    "key": "evictions",
+    "bucket": "weekly",
+    "cadence_days": 7,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "evictions",
+     "kwargs": {}
+    },
+    "staged": "ev_nyc_evictions.parquet",
+    "merge": [
+     {
+      "file": "ev_nyc_evictions.parquet",
+      "dataset": "nyc_evictions",
+      "state": "NY",
+      "mode": "replace"
+     },
+     {
+      "file": "ev_sf_eviction_notices.parquet",
+      "dataset": "sf_eviction_notices",
+      "state": "CA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "property-side eviction records (no tenant/plaintiff person data exists in these sources)"
+   }
+  ],
+  "monthly": [
+   {
+    "key": "sec_filings",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "sec_filings",
+     "kwargs": {}
+    },
+    "staged": "gov_sec_filings.parquet",
+    "merge": [
+     {
+      "file": "gov_sec_filings.parquet",
+      "dataset": "gov:sec_filings",
+      "mode": "replace"
+     }
+    ],
+    "notes": "EDGAR form.idx full re-derivation (business-form whitelist; insider forms never pulled)"
+   },
+   {
+    "key": "sam_entity",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "builtin": "sam_entity",
+    "staged": "federal_sam_entity.parquet",
+    "normalize": {
+     "mapped": "sam_entity.parquet",
+     "source": "sam_entity",
+     "dtype": "business_entity",
+     "lic": "SAM.gov PUBLIC entity extract (US GSA, public domain) \u2014 active, public-display"
+    },
+    "merge": [
+     {
+      "file": "federal_sam_entity.parquet",
+      "dataset": "federal:sam_entity",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SAM public monthly entity extract; invalidates the SAM UEI xwalk cache after merge"
+   },
+   {
+    "key": "sba_ppp",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "sba-bulk",
+     "fn": "ppp_150k",
+     "kwargs": {
+      "sample": 0
+     }
+    },
+    "staged": "federal_sba_ppp.parquet",
+    "normalize": {
+     "mapped": "sba_ppp.parquet",
+     "source": "sba_ppp",
+     "dtype": "business_loan",
+     "lic": "SBA PPP FOIA >=$150k (public, US SBA) FULL national"
+    },
+    "merge": [
+     {
+      "file": "federal_sba_ppp.parquet",
+      "dataset": "federal:sba_ppp",
+      "mode": "replace"
+     }
+    ],
+    "notes": "PPP FOIA full snapshot (SBA refreshes the FOIA files periodically)"
+   },
+   {
+    "key": "fcc_uls",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "pq-fed3",
+     "fn": "fcc_uls",
+     "kwargs": {}
+    },
+    "staged": "gov_fcc_uls.parquet",
+    "merge": [
+     {
+      "file": "gov_fcc_uls.parquet",
+      "dataset": "gov:fcc_uls",
+      "mode": "replace"
+     }
+    ],
+    "notes": "ULS complete license files (weekly-published; monthly refresh is sufficient for grant-date axis)"
+   },
+   {
+    "key": "sos_ny_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "ny_sos"
+     }
+    },
+    "staged": "soc_ny_sos.parquet",
+    "merge": [
+     {
+      "file": "soc_ny_sos.parquet",
+      "dataset": "state_sos:NY",
+      "state": "NY",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SoS bulk snapshot (Socrata portal; full re-pull, atomic replace)"
+   },
+   {
+    "key": "sos_pa_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "pa_sos"
+     }
+    },
+    "staged": "soc_pa_sos.parquet",
+    "merge": [
+     {
+      "file": "soc_pa_sos.parquet",
+      "dataset": "state_sos:PA",
+      "state": "PA",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SoS bulk snapshot (Socrata portal; full re-pull, atomic replace)"
+   },
+   {
+    "key": "sos_or_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "or_sos"
+     }
+    },
+    "staged": "soc_or_sos.parquet",
+    "merge": [
+     {
+      "file": "soc_or_sos.parquet",
+      "dataset": "state_sos:OR",
+      "state": "OR",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SoS bulk snapshot (Socrata portal; full re-pull, atomic replace)"
+   },
+   {
+    "key": "sos_ct_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "ct_sos"
+     }
+    },
+    "staged": "soc_ct_sos.parquet",
+    "merge": [
+     {
+      "file": "soc_ct_sos.parquet",
+      "dataset": "state_sos:CT",
+      "state": "CT",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SoS bulk snapshot (Socrata portal; full re-pull, atomic replace)"
+   },
+   {
+    "key": "sos_co_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "socrata-bulk",
+     "fn": "pull",
+     "kwargs": {
+      "spec": "co_sos"
+     }
+    },
+    "staged": "soc_co_sos.parquet",
+    "merge": [
+     {
+      "file": "soc_co_sos.parquet",
+      "dataset": "state_sos:CO",
+      "state": "CO",
+      "mode": "replace"
+     }
+    ],
+    "notes": "SoS bulk snapshot (Socrata portal; full re-pull, atomic replace)"
+   },
+   {
+    "key": "fl_sos",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "fl-sos",
+     "fn": "fl_sos",
+     "kwargs": {}
+    },
+    "staged": "soc_fl_sos.parquet",
+    "notes": "FL Division of Corporations SFTP cordata (staged-only; not in the served store)"
+   },
+   {
+    "key": "fmcsa_carriers",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "pull": {
+     "app": "pq-healthtransport",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_fmcsa"
+     }
+    },
+    "staged": "gov_fmcsa_carriers.parquet",
+    "hist": true,
+    "notes": "FMCSA census snapshot (staged)"
+   },
+   {
+    "key": "usaspending_bulk",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "builtin": "usasp_month",
+    "staged": "gov_usaspending_contracts_fy25bulk.parquet",
+    "notes": "monthly award_data_archive full-FY files -> append-dedupe into gov:usaspending_contracts/_assistance (api.usaspending.gov blocks datacenter IPs; archive files on files.usaspending.gov are the schedulable path)"
+   },
+   {
+    "key": "ownership_bridge",
+    "bucket": "monthly",
+    "cadence_days": 31,
+    "builtin": "bridge",
+    "notes": "re-run the ownership/asset bridge after the monthly SoS + recorder refreshes"
+   }
+  ],
+  "quarterly": [
+   {
+    "key": "sec_formd",
+    "bucket": "quarterly",
+    "cadence_days": 95,
+    "pull": {
+     "app": "pq-fed4",
+     "fn": "sec_formd",
+     "kwargs": {}
+    },
+    "staged": "gov_sec_formd.parquet",
+    "merge": [
+     {
+      "file": "gov_sec_formd.parquet",
+      "dataset": "gov:sec_formd",
+      "state": "*",
+      "mode": "replace"
+     }
+    ],
+    "notes": "Form D structured data sets publish quarterly"
+   },
+   {
+    "key": "senate_lda",
+    "bucket": "quarterly",
+    "cadence_days": 95,
+    "pull": {
+     "app": "pq-govlegal",
+     "fn": "ingest",
+     "kwargs": {
+      "only": "a_lobbying"
+     }
+    },
+    "staged": "gov_senate_lda.parquet",
+    "hist": true,
+    "notes": "LDA filings post quarterly; append-dedupe history (staged)"
+   }
+  ],
+  "annual": [
+   {
+    "key": "uspto_trademarks_full",
+    "bucket": "annual",
+    "cadence_days": 400,
+    "pull": {
+     "app": "pq-trademarks",
+     "fn": "ingest",
+     "kwargs": {}
+    },
+    "staged": "gov_uspto_trademarks.parquet",
+    "hist": false,
+    "notes": "TRCFECO2 annual full corpus (staged); the daily TRTDXFAP delta covers the gap between vintages"
+   }
+  ]
+ }
+}

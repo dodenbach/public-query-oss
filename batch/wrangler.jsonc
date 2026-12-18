@@ -1,0 +1,27 @@
+{
+  // PublicQuery off-Modal BATCH env (CF Containers). Runs the full-lake person-safe re-mask
+  // (ingest/remask_lake.py) next to R2, off the RAM/disk-constrained local machine and off Modal.
+  // Deployed via Workers Builds (GitHub-connected) so no local Docker is needed.
+  "name": "publicquery-batch",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-13",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "containers": [
+    {
+      "class_name": "RemaskContainer",
+      "image": "./Dockerfile",
+      "image_build_context": "..",
+      "instance_type": "standard-4",
+      "max_instances": 8
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "class_name": "RemaskContainer", "name": "REMASK" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RemaskContainer"] }
+  ]
+}

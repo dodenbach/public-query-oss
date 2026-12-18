@@ -1,0 +1,31 @@
+{
+  "test": "graph_person equivalence proof, classifier v1",
+  "date": "2026-09-10",
+  "classifier_state": "v1",
+  "composed_hash_observed": "7194bff83f4f",
+  "pinned_by_this_run": false,
+  "battery": "data/owner_entity.parquet rep_name, DISTINCT, local, free",
+  "names_compared": 3777021,
+  "disagreements": 0,
+  "disagreeing_examples": [],
+  "flagged_person": 1692597,
+  "flagged_share": 0.4481,
+  "terms_independent": [
+    "is_person_vehicle(upper(x))",
+    "looks_personal(x)",
+    "person_shape(x)",
+    "has_person_marker(x)",
+    "junk_noise(x)",
+    "surname_seg_person(x)"
+  ],
+  "comparator_positive_control_disagreements": 2,
+  "proves": "store's composed graph_person for this flag state equals an independent composition of the same term list over every distinct owner name in the local battery. Implementation-independent equivalence for THIS state; says nothing about production, and nothing about the other state.",
+  "does_not_prove": "that the underlying term macros are unchanged (the pinned behavioural cases cover that), or that v1 and v2 agree (they should differ by exactly the v2_person_override term).",
+  "wall_seconds": 1171.6,
+  "pinned_after_review": {
+    "by": "review",
+    "date": "2026-09-10",
+    "constant": "EXPECTED_PERSON_RULE_HASH_V1",
+    "value": "7194bff83f4f"
+  }
+}
